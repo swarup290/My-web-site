@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swarup Patil | Developer Portfolio</title>
+<meta name="description" content="Swarup Patil, B.Tech CSE student at JSPM University, Pune. Projects, skills and certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a1f; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+  --ink:#f5f3ff; --soft:#b3aed6;
+  --pink:#ff5e9c; --cyan:#3ee8ff; --yellow:#ffd23f; --violet:#8b5cf6; --lime:#7dffb2;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
+
+/* ---------- animated background ---------- */
+.blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite}
+.b1{width:520px;height:520px;background:var(--pink);top:-160px;left:-120px}
+.b2{width:460px;height:460px;background:var(--violet);top:30%;right:-160px;animation-delay:-6s}
+.b3{width:400px;height:400px;background:var(--cyan);bottom:-120px;left:25%;animation-delay:-12s;opacity:.35}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.12)}}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);opacity:.35}
+.glow{position:fixed;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(62,232,255,.18),transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
+@media (hover:none){.glow{display:none}}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,10,31,.6);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.3rem;text-decoration:none}
+.logo span{background:linear-gradient(90deg,var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:8px 12px;border-radius:99px;text-decoration:none;color:var(--soft);font-size:.9rem;font-weight:500;white-space:nowrap;transition:.2s}
+nav a:hover{color:#0b0a1f;background:var(--cyan)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan))}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding:80px 0 40px;min-height:86vh}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:.9rem;color:var(--soft)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(125,255,178,.6)}70%,100%{box-shadow:0 0 0 12px rgba(125,255,178,0)}}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;margin:26px 0 20px;font-weight:700}
+.hi{display:block;color:var(--soft);font-size:.45em;font-weight:500;margin-bottom:8px;font-family:var(--body);letter-spacing:0}
+.grad{background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan),var(--pink));background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% center}}
+.typed{color:var(--cyan)}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--cyan);margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--soft);font-size:1.1rem;max-width:34em;margin:0 0 30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:linear-gradient(135deg,var(--pink),var(--violet));border:0;box-shadow:0 12px 30px -10px var(--pink)}
+.btn.main:hover{box-shadow:0 18px 40px -10px var(--pink)}
+
+/* orb profile */
+.orb{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--cyan);opacity:.5;animation:spin 22s linear infinite}
+.ring.r2{inset:22px;border-color:var(--pink);animation-duration:14s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{position:absolute;inset:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:3.6rem;color:#0b0a1f;background:conic-gradient(from 0deg,var(--yellow),var(--pink),var(--cyan),var(--lime),var(--yellow));animation:spin 10s linear infinite;box-shadow:0 0 60px -6px var(--pink)}
+.avatar b{transform:rotate(0deg);background:var(--bg);width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:var(--ink);margin:3px;animation:spin 10s linear infinite reverse}
+.badge{position:absolute;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:.85rem;font-weight:600;animation:bob 4s ease-in-out infinite}
+.badge.a{top:8%;left:-6%}.badge.b{bottom:12%;right:-8%;animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.stat strong{display:block;font-family:var(--display);font-size:2.2rem;background:linear-gradient(90deg,var(--yellow),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--soft);font-size:.9rem}
+
+/* ---------- marquee ---------- */
+.marq{overflow:hidden;margin:60px 0 0;padding:18px 0;transform:rotate(-2deg);background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));}
+.marq div{display:flex;width:max-content;animation:slide 26s linear infinite;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#0b0a1f}
+.marq span{padding-right:36px;white-space:nowrap}
+.marq span::after{content:"✦";margin-left:36px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.head{margin-bottom:44px}
+.eyebrow{font-size:.85rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+h2{font-size:clamp(2rem,5vw,3rem);margin:8px 0 10px}
+.sub{color:var(--soft);margin:0;max-width:36em}
+.grid{display:grid;gap:18px}
+.card{position:relative;padding:28px;border-radius:24px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);transition:border-color .3s,transform .25s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,var(--pink),var(--cyan),var(--yellow));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card h3{font-size:1.25rem;margin:0 0 10px}
+.card p{color:var(--soft);margin:0 0 14px}
+
+/* services */
+.do{grid-template-columns:repeat(4,1fr)}
+.ico{font-size:2rem;display:inline-block;margin-bottom:14px;transition:transform .4s}
+.card:hover .ico{transform:rotate(-12deg) scale(1.2)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.about .big{font-family:var(--display);font-size:clamp(1.5rem,3vw,2rem);line-height:1.35;margin:0 0 20px}
+.about p{color:var(--soft);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags li{list-style:none;padding:8px 16px;border-radius:99px;font-size:.9rem;font-weight:600;background:linear-gradient(135deg,rgba(255,94,156,.18),rgba(62,232,255,.18));border:1px solid var(--line)}
+
+/* timeline */
+.timeline{position:relative;display:grid;gap:22px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--pink),var(--cyan),var(--lime));transform-origin:top;transform:scaleY(0);transition:transform 1.6s ease}
+.timeline.in::before{transform:scaleY(1)}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-34px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--pink);box-shadow:0 0 16px var(--pink)}
+.when{font-size:.85rem;font-weight:600;color:var(--yellow)}
+.tl h3{margin:4px 0 4px;font-size:1.2rem}
+.tl p{margin:0;color:var(--soft)}
+
+/* skills */
+.skills{grid-template-columns:repeat(3,1fr)}
+.lvl{margin-bottom:18px}
+.lvl div{display:flex;justify-content:space-between;font-size:.93rem;margin-bottom:8px;font-weight:600}
+.lvl small{color:var(--soft);font-weight:400}
+.track{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.skills .card:nth-child(2) .track i{background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.skills .card:nth-child(3) .track i{background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{padding:6px 13px;border-radius:99px;font-size:.87rem;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:.2s}
+.chips li:hover{background:var(--yellow);color:#0b0a1f;transform:scale(1.06)}
+
+/* projects */
+.projects{grid-template-columns:repeat(2,1fr);gap:22px}
+.proj{display:flex;flex-direction:column;gap:14px;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s}
+.proj.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.shot{aspect-ratio:16/9;border-radius:16px;display:grid;place-items:center;font-size:3.6rem;position:relative;overflow:hidden;transform:translateZ(30px)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-100%);transition:transform .8s}
+.proj:hover .shot::after{transform:translateX(100%)}
+.s1{background:linear-gradient(135deg,#ff5e9c,#8b5cf6)}
+.s2{background:linear-gradient(135deg,#ffd23f,#ff7a3d)}
+.s3{background:linear-gradient(135deg,#3ee8ff,#7dffb2)}
+.s4{background:linear-gradient(135deg,#8b5cf6,#3ee8ff)}
+.s5{background:linear-gradient(135deg,#7dffb2,#ffd23f)}
+.s6{background:linear-gradient(135deg,#ff7a3d,#ff5e9c)}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--yellow)}
+.proj h3{font-size:1.45rem}
+.proj p{color:var(--soft);margin:0}
+.links{display:flex;gap:18px;margin-top:auto}
+.links a{font-weight:600;text-decoration:none;color:var(--cyan);position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--cyan);transition:width .3s}
+.links a:hover::after{width:100%}
+
+/* certificates */
+.certs{grid-template-columns:repeat(2,1fr)}
+.cert{display:flex;gap:18px;border-style:dashed}
+.cert .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin:0;flex:none;background:linear-gradient(135deg,var(--pink),var(--yellow));transform:none}
+.cert:hover .ico{transform:rotate(360deg);transition:transform .8s}
+.cert h3{font-size:1.1rem;margin-bottom:6px}
+.cert p{font-size:.95rem;margin-bottom:10px}
+.cert a{color:var(--cyan);font-weight:600;text-decoration:none}
+
+/* roadmap */
+.road{grid-template-columns:repeat(3,1fr)}
+.pill-s{display:inline-block;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(125,255,178,.15);color:var(--lime)}
+.road .card h3{font-size:1.1rem}
+.steps{grid-template-columns:repeat(4,1fr)}
+.step{text-align:left}
+.step .n{font-family:var(--display);font-size:3rem;font-weight:700;line-height:1;background:linear-gradient(180deg,var(--yellow),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* contact */
+.reach{grid-template-columns:repeat(3,1fr)}
+.reach a{display:block;text-decoration:none;text-align:center}
+.reach strong{display:block;font-family:var(--display);font-size:1.2rem;margin-bottom:6px}
+.reach span{color:var(--soft);font-size:.9rem;word-break:break-all}
+.cta{text-align:center;margin-top:50px}
+.cta h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+footer{padding:36px 0 48px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:2;border-top:1px solid var(--line)}
+.top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--pink),var(--cyan));color:#0b0a1f;font-size:1.1rem;font-weight:700;cursor:pointer;opacity:0;transform:translateY(20px);transition:.3s;z-index:55}
+.top.on{opacity:1;transform:none}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:50px;min-height:0}
+  .orb{margin-top:30px}
+  .about,.proj.feature{grid-template-columns:1fr}
+  .do,.steps{grid-template-columns:repeat(2,1fr)}
+  .skills,.road{grid-template-columns:1fr}
+  .projects,.certs,.reach{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bar{height:auto;padding:10px 0;flex-wrap:wrap}
+  nav{order:3;width:100%}
+  section{padding:70px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">swarup<span>.dev</span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" id="pg"></div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="pill"><i></i> First-year B.Tech CSE · Open to opportunities</span>
+      <h1><span class="hi">Hey, I’m Swarup Patil.</span><span class="grad">I build things.</span></h1>
+      <p class="lead">Computer Science student at JSPM University, Pune. I learn by building web apps, Python projects and hackathon prototypes that solve real problems.</p>
+      <p class="lead" style="margin-top:-18px;font-family:var(--display);font-size:1.25rem;color:var(--ink)">I am a <span class="typed" id="typed"></span><span class="caret"></span></p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects →</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <!-- put resume.pdf next to this page -->
+        <a class="btn" href="resume.pdf" download>⬇ Resume</a>
+      </div>
+    </div>
+
+    <div class="orb" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="avatar"><b>SP</b></div>
+      <!-- To use a photo, replace the .avatar div with: <img class="avatar" src="photo.jpg" alt="Swarup Patil"> -->
+      <div class="badge a">🐍 Python</div>
+      <div class="badge b">🌐 Web dev</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats reveal">
+    <div class="stat"><strong data-count="1">0</strong><span>Year of B.Tech</span></div>
+    <div class="stat"><strong data-count="3">0</strong><span>Projects built</span></div>
+    <div class="stat"><strong data-count="2">0</strong><span>Languages</span></div>
+    <div class="stat"><strong data-count="4">0</strong><span>Certificates</span></div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div>
+    <span>Python</span><span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>Data Structures</span><span>AI</span>
+    <span>Python</span><span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>Data Structures</span><span>AI</span>
+  </div></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div class="reveal">
+        <p class="eyebrow">About me</p>
+        <h2>Learn by building.</h2>
+        <p class="big">I believe the fastest way to learn engineering is to build something, break it and fix it.</p>
+      </div>
+      <div class="reveal d2">
+        <p>I’m interested in programming, software development and artificial intelligence. I take part in hackathons and build projects to practise what I study in class.</p>
+        <p>My goal is to become a skilled software developer who builds technology that makes a positive difference.</p>
+        <ul class="tags"><li>💡 Curious</li><li>🛠 Hands-on</li><li>🤝 Team player</li><li>🚀 Always shipping</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="head reveal"><p class="eyebrow">What I can do</p><h2>Skills in action</h2><p class="sub">Things I already use to build and ship small projects.</p></div>
+    <div class="grid do">
+      <div class="card reveal"><span class="ico">🌐</span><h3>Build web pages</h3><p>Responsive sites with HTML, CSS and JavaScript.</p></div>
+      <div class="card reveal d1"><span class="ico">🐍</span><h3>Write Python</h3><p>Small programs, games and automation scripts.</p></div>
+      <div class="card reveal d2"><span class="ico">🧩</span><h3>Solve problems</h3><p>Break a hard problem into steps and code each one.</p></div>
+      <div class="card reveal d3"><span class="ico">🤝</span><h3>Work in teams</h3><p>Hackathon experience planning and building together.</p></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="head reveal"><p class="eyebrow">Education</p><h2>Where I study</h2><p class="sub">Computer Science and Engineering covers programming, algorithms, databases, computer systems and software engineering.</p></div>
+    <div class="timeline" id="tl">
+      <div class="tl reveal">
+        <span class="when">2026 – Present</span>
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p>JSPM University Wagholi, Pune · First year</p>
+      </div>
+      <div class="tl reveal d1">
+        <span class="when">Completed</span>
+        <h3>Higher Secondary (12th), Science PCM</h3>
+        <p>Physics, Chemistry, Mathematics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="head reveal"><p class="eyebrow">Skills</p><h2>What I’m building</h2><p class="sub">Improving my fundamentals and learning to build real-world applications.</p></div>
+    <div class="grid skills">
+      <!-- change --v (0% to 100%) and labels to match your real level -->
+      <div class="card reveal"><h3>💻 Programming</h3>
+        <div class="lvl"><div>Python <small>Intermediate</small></div><div class="track"><i data-w="65%"></i></div></div>
+        <div class="lvl"><div>C / C++ <small>Beginner</small></div><div class="track"><i data-w="40%"></i></div></div>
+        <div class="lvl"><div>Problem solving <small>Growing</small></div><div class="track"><i data-w="55%"></i></div></div>
+      </div>
+      <div class="card reveal d1"><h3>🎨 Web development</h3>
+        <div class="lvl"><div>HTML <small>Good</small></div><div class="track"><i data-w="80%"></i></div></div>
+        <div class="lvl"><div>CSS <small>Good</small></div><div class="track"><i data-w="70%"></i></div></div>
+        <div class="lvl"><div>JavaScript <small>Beginner</small></div><div class="track"><i data-w="40%"></i></div></div>
+      </div>
+      <div class="card reveal d2"><h3>🛠 Tools and concepts</h3>
+        <div class="lvl"><div>Git and GitHub <small>Beginner</small></div><div class="track"><i data-w="45%"></i></div></div>
+        <div class="lvl"><div>VS Code <small>Good</small></div><div class="track"><i data-w="75%"></i></div></div>
+        <div class="lvl"><div>Data structures <small>Learning</small></div><div class="track"><i data-w="35%"></i></div></div>
+      </div>
+      <div class="card reveal" style="grid-column:1/-1"><h3>🧠 Problem-solving skills</h3>
+        <p>I break a big problem into small steps, test each step and fix what fails.</p>
+        <ul class="chips"><li>Logical thinking</li><li>Breaking problems into steps</li><li>Debugging</li><li>Algorithm basics</li><li>Pattern recognition</li><li>Writing clean code</li><li>Learning from errors</li><li>Time management</li></ul>
+      </div>
+      <div class="card reveal" style="grid-column:1/-1"><h3>🔭 Also exploring</h3>
+        <ul class="chips"><li>Artificial intelligence</li><li>Machine learning basics</li><li>Databases and SQL</li><li>Linux commands</li><li>Responsive design</li><li>Teamwork and communication</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="head reveal"><p class="eyebrow">Projects</p><h2>Things I’ve built</h2><p class="sub">Hover over a card to see it tilt.</p></div>
+    <div class="grid projects">
+
+      <article class="card proj feature tilt reveal">
+        <div class="shot s1">🌾</div>
+        <div>
+          <span class="tag">Hackathon project</span>
+          <h3>Smart Agriculture Platform</h3>
+          <p>A digital platform that connects farmers directly with retailers. It cuts out middlemen and helps farmers get a fairer price.</p>
+          <ul class="chips" style="margin:14px 0"><li>Web development</li><li>Agriculture</li></ul>
+          <!-- replace # with your real links -->
+          <div class="links"><a href="#" target="_blank" rel="noopener">Live demo ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card proj tilt reveal">
+        <div class="shot s2">🐍</div>
+        <span class="tag">Python</span>
+        <h3>Snake Game</h3>
+        <p>The classic game, built while learning Python and practising logical thinking.</p>
+        <ul class="chips"><li>Python</li><li>Turtle</li></ul>
+        <div class="links"><a href="#" target="_blank" rel="noopener">Live demo ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+
+      <article class="card proj tilt reveal d1">
+        <div class="shot s3">🌐</div>
+        <span class="tag">Web</span>
+        <h3>Personal Portfolio</h3>
+        <p>This website. It shows my education, skills and projects as I grow.</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="links"><a href="#" target="_blank" rel="noopener">Live demo ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+
+      <!-- sample mini projects: replace with yours or delete -->
+      <article class="card proj tilt reveal"><div class="shot s4">📝</div><span class="tag">Mini project</span><h3>To-Do List App</h3><p>A task manager where you can add, complete and delete tasks.</p><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="#" target="_blank" rel="noopener">Live demo ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card proj tilt reveal d1"><div class="shot s5">🧮</div><span class="tag">Mini project</span><h3>Calculator</h3><p>A clean calculator that handles basic and chained operations.</p><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="#" target="_blank" rel="noopener">Live demo ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+      <article class="card proj tilt reveal d2"><div class="shot s6">⛅</div><span class="tag">Mini project</span><h3>Weather App</h3><p>Shows the current weather for any city using a public weather API.</p><ul class="chips"><li>JavaScript</li><li>API</li></ul><div class="links"><a href="#" target="_blank" rel="noopener">Live demo ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <div class="head reveal"><p class="eyebrow">Certificates</p><h2>Milestones</h2><p class="sub">More will be added as I learn and reach new goals.</p></div>
+    <div class="grid certs">
+      <div class="card cert reveal"><div class="ico">🏆</div><div>
+        <h3>Hackathon achievement</h3>
+        <p>Successfully participated in a Hackathon, showcasing innovation, teamwork, and technical problem-solving skills.</p>
+        <a href="certificates/hackathon.jpeg" target="_blank" rel="noopener">View certificate →</a></div></div>
+      <div class="card cert reveal d1"><div class="ico">📜</div><div>
+        <h3>Technical certificate</h3>
+        <p>Demonstrated technical knowledge and practical skills in programming, software development, and emerging technologies.</p>
+        <a href="certificates/technical.jpeg" target="_blank" rel="noopener">View certificate →</a></div></div>
+      <div class="card cert reveal"><div class="ico">🎓</div><div>
+        <h3>Course completion</h3>
+        <p>Successfully completed professional courses, gaining knowledge and practical experience in new technologies and programming skills.</p>
+        <a href="certificates/course1.pdf" target="_blank" rel="noopener">Certificate 1 →</a> &nbsp;&nbsp; <a href="certificates/course2.jpeg" target="_blank" rel="noopener">Certificate 2 →</a></div></div>
+      <div class="card cert reveal d1"><div class="ico">🥇</div><div>
+        <h3>Competition or workshop</h3>
+        <p>Actively participated in technical competitions and workshops, enhancing creativity, collaboration, and practical learning.</p>
+        <a href="certificates/competition.jpeg" target="_blank" rel="noopener">View certificate →</a></div></div>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEXT -->
+  <section id="upcoming">
+    <div class="head reveal"><p class="eyebrow">What’s next</p><h2>Projects I plan to build</h2></div>
+    <div class="grid road">
+      <div class="card reveal"><h3>🚗 Accident Detection System</h3><p>Software that detects vehicle accidents and sends useful details to emergency services.</p><span class="pill-s">Planning</span></div>
+      <div class="card reveal d1"><h3>🤖 AI-based application</h3><p>A project that explores practical uses of artificial intelligence.</p><span class="pill-s">Upcoming</span></div>
+      <div class="card reveal d2"><h3>💻 DSA practice apps</h3><p>Small apps that sharpen my data structures and algorithms skills.</p><span class="pill-s">In progress</span></div>
+      <div class="card reveal"><h3>📱 Mobile-friendly app</h3><p>A small app that works well on phones and installs like a real app.</p><span class="pill-s">Upcoming</span></div>
+      <div class="card reveal d1"><h3>🗄️ Database project</h3><p>A student record system to practise SQL and data design.</p><span class="pill-s">Planning</span></div>
+      <div class="card reveal d2"><h3>🚀 More ideas</h3><p>I’ll keep exploring and building throughout my engineering journey.</p><span class="pill-s">Ongoing</span></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="goals">
+    <div class="head reveal"><p class="eyebrow">Roadmap</p><h2>Where I’m heading</h2><p class="sub">The next few years, step by step.</p></div>
+    <div class="grid steps">
+      <div class="card step reveal"><div class="n">01</div><h3>Master the basics</h3><p>Python, C++, web basics and data structures.</p></div>
+      <div class="card step reveal d1"><div class="n">02</div><h3>Build and collaborate</h3><p>More hackathons, open-source contributions and bigger projects.</p></div>
+      <div class="card step reveal d2"><div class="n">03</div><h3>Specialise and intern</h3><p>Go deeper into AI or full-stack development and apply for internships.</p></div>
+      <div class="card step reveal d3"><div class="n">04</div><h3>Launch my career</h3><p>Ship a final-year project and start work as a software developer.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="head reveal"><p class="eyebrow">Contact</p><h2>Let’s build something</h2><p class="sub">Open to projects, collaborations and learning opportunities.</p></div>
+    <!-- put your real email, GitHub and LinkedIn -->
+    <div class="grid reach">
+      <a class="card reveal" href="mailto:swarupypatil2008@gmail.com"><strong>✉️ Email</strong><span>swarupypatil2008@gmail.com</span></a>
+      <a class="card reveal d1" href="https://github.com/swarup290" target="_blank" rel="noopener"><strong>🐙 GitHub</strong><span>github.com/swarup290</span></a>
+      <a class="card reveal d2" href="https://www.linkedin.com/in/swarup-patil" target="_blank" rel="noopener"><strong>💼 LinkedIn</strong><span>linkedin.com/in/swarup-patil</span></a>
+    </div>
+    <div class="cta reveal"><h3>Got an idea? <span class="grad">Say hi 👋</span></h3></div>
+  </section>
+
+</main>
+
+<button class="top" id="toTop" aria-label="Back to top">↑</button>
+
+<footer class="wrap">
+  <span>© 2026 Swarup Patil</span>
+  <span>Learning, building, growing ✦</span>
+</footer>
+
+<script>
+(function(){
+  // typing effect
+  var words=["Python developer","web builder","AI explorer","problem solver"],el=document.getElementById('typed'),w=0,c=0,del=false;
+  (function type(){
+    var word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c<word.length){c++;setTimeout(type,90);}
+    else if(!del){del=true;setTimeout(type,1400);}
+    else if(c>0){c--;setTimeout(type,45);}
+    else{del=false;w=(w+1)%words.length;setTimeout(type,300);}
+  })();
+
+  // scroll reveal + skill bars + counters + timeline line
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var t=e.target;
+      t.classList.add('in');
+      t.querySelectorAll&&t.querySelectorAll('[data-w]').forEach(function(b){b.style.width=b.dataset.w;});
+      if(t.dataset.count!==undefined){count(t);}
+      t.querySelectorAll&&t.querySelectorAll('[data-count]').forEach(count);
+      io.unobserve(t);
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.reveal,.timeline').forEach(function(n){io.observe(n);});
+  document.querySelectorAll('.skills .card').forEach(function(n){io.observe(n);});
+
+  function count(node){
+    var target=+node.dataset.count,start=performance.now();
+    (function tick(now){
+      var p=Math.min((now-start)/1100,1);
+      node.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(tick);
+    })(start);
+  }
+
+  // 3D tilt on project cards
+  document.querySelectorAll('.tilt').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave',function(){card.style.transform='';});
+  });
+
+  // cursor glow
+  var glow=document.getElementById('glow');
+  addEventListener('mousemove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+
+  // progress bar + back to top
+  var pg=document.getElementById('pg'),tp=document.getElementById('toTop');
+  addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    pg.style.width=(h>0?scrollY/h*100:0)+'%';
+    tp.classList.toggle('on',scrollY>600);
+  },{passive:true});
+  tp.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
